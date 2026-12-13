@@ -16,3 +16,19 @@ Si se quita el return después de llamar al callback con el error, la ejecución
 # Pregunta 2: ¿Por qué conviene que el error sea el primer parámetro y no el segundo?
 Porque permite revisar primero if (err) y detener el flujo antes de intentar usar o leer el valor del resultado, evitando errores o datos incompletos.
 
+## Parte 3
+
+# Pregunta 1: En el ejemplo de Promise.all, ¿por qué el tiempo total es de unos 2 segundos?
+Porque Promise.all lanza todas las promesas al mismo tiempo (en paralelo) y no espera a que termine una para iniciar la siguiente. Como las esperas duran 2000 ms, 1000 ms y 1500 ms, el tiempo total queda determinado por la tarea más lenta (unos 2 segundos) y no por la suma de todas (4.5 segundos).
+
+# Pregunta 2: ¿Qué pasa si en una cadena olvidas el return dentro de un .then()? Escribe un ejemplo y observa qué recibe el siguiente .then().
+Si olvidas el return dentro de un .then(), esa función devuelve undefined por defecto, por lo que el siguiente .then() recibe undefined en lugar del valor o promesa esperada.
+
+Ejemplo:
+Promise.resolve(5)
+  .then((n) => {
+    n * 2;
+  })
+  .then((valor) => {
+    console.log('Recibido:', valor);
+  });
