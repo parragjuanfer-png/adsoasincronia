@@ -32,3 +32,13 @@ Promise.resolve(5)
   .then((valor) => {
     console.log('Recibido:', valor);
   });
+
+  ## Parte 4
+
+# Pregunta 1: ¿Por qué console.log(saludar()) no imprime "Hola"?
+Porque una función marcada con async siempre devuelve una Promesa, no el valor directo. Al hacer console.log(saludar()) se imprime la promesa (por ejemplo Promise { 'Hola' }); para obtener el texto 'Hola' hay que usar .then() o await.
+
+# Pregunta 2: Tienes que traer el perfil de un usuario y, con su ciudad, el clima de esa ciudad. Además, traer las noticias del día. ¿Qué tareas van en secuencia y cuáles en paralelo?
+- En secuencia: primero traer el perfil del usuario y luego, con la ciudad obtenida de ese perfil, consultar el clima de esa ciudad (el clima depende del dato del perfil).
+- En paralelo: traer las noticias del día puede ir en paralelo con el perfil del usuario (y con el clima), porque las noticias del día no dependen del perfil ni de la ciudad.
+
