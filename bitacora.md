@@ -1,0 +1,9 @@
+*Pregunta 1:* ¿Qué se imprime si cambias el 0 por 2000? ¿Cambia el orden?
+¿Qué se imprime? Se imprimen exactamente los mismos mensajes en el mismo orden: primero 1. Pido la pizza, luego 3. Mientras tanto, veo televisión y al final 2. La pizza está lista.
+
+¿Cambia el orden? No cambia. La única diferencia es que el mensaje 2 tarda 2 segundos (2000 milisegundos) en aparecer. Como setTimeout envía la tarea a esperar afuera de la pila de llamadas y el event loop solo pasa su función cuando la pila principal queda vacía, el código síncrono (1 y 3) siempre sale antes que el callback del temporizador.
+*Pregunta 2:* Dos operaciones asíncronas en una aplicación real (ejemplo: app de domicilios) y por qué
+Consultar el menú y la disponibilidad de un restaurante: Es una petición hacia un servidor o base de datos que depende de la red y del tiempo de respuesta del backend. Debe ser asíncrona para no congelar la pantalla mientras cargan los platos y el usuario pueda seguir navegando o cambiando de tienda.
+
+Procesar el pago del pedido: La comunicación con la pasarela de pagos o el banco puede tomar unos segundos en responder si el pago fue aprobado o rechazado. Al ser asíncrona, la app muestra un estado de carga sin bloquear la interfaz ni detener el resto de procesos del programa.
+
