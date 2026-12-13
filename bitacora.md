@@ -42,3 +42,20 @@ Porque una función marcada con async siempre devuelve una Promesa, no el valor 
 - En secuencia: primero traer el perfil del usuario y luego, con la ciudad obtenida de ese perfil, consultar el clima de esa ciudad (el clima depende del dato del perfil).
 - En paralelo: traer las noticias del día puede ir en paralelo con el perfil del usuario (y con el clima), porque las noticias del día no dependen del perfil ni de la ciudad.
 
+## Caso de estudio: empleados y salarios
+
+# Pregunta 1: En la versión 3, ¿en qué orden salen los tres mensajes? ¿Por qué no esperan uno al otro?
+Los tres mensajes salen alrededor de los 1000 ms (1 segundo) en un orden que puede variar o depender de cómo se resuelvan las consultas, porque cada llamada a mostrarInformacion(id) es una función async independiente. Al invocar mostrarInformacion(1), mostrarInformacion(3) y mostrarInformacion(4) seguidas, cada una inicia su propio flujo con await sin pausar las otras llamadas del código principal; solo se pausa internamente cada función async mientras espera sus propias promesas.
+
+# Pregunta 2: Si quisieras que los tres se consultaran en orden, uno después del otro, ¿cómo lo escribirías?
+Encadenándolas con .then() o llamándolas con await dentro de una función async:
+async function ejecutarEnOrden() {
+  await mostrarInformacion(1);
+  await mostrarInformacion(3);
+  await mostrarInformacion(4);
+}
+ejecutarEnOrden();
+
+# Pregunta 3: Agrega a los datos una tabla cargos (id, nombre del cargo, idempleado) y una función obtenerCargo. Modifica las tres versiones para mostrar: "El empleado Miguel, Instructor, gana 1000 dólares". ¿En cuál de las tres fue más fácil?
+Fue más fácil en async/await (versión 3), porque puedes guardar cada resultado en una variable local (empleado, cargo, salario) dentro del mismo bloque try/catch sin anidar funciones ni depender de variables externas como en las promesas.
+
