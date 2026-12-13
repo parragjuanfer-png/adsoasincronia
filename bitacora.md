@@ -72,3 +72,15 @@ Solo un .catch() al final de la cadena. Cualquier reject() o excepción lanzada 
 
 # Pregunta (Ejercicio 5): ¿Qué pasa con Promise.all si falla la consulta de una sola ciudad?
 Promise.all es "todo o nada": si una sola promesa se rechaza, toda la promesa de Promise.all se rechaza de inmediato y entra al .catch() con el error de esa ciudad, descartando los resultados de las demás.
+
+## Nivel 3: Async/await
+
+# Pregunta (Ejercicio 7): Marca qué pasos de tu flujo van en secuencia y cuáles en paralelo, y explica por qué.
+- Secuencia:
+  1. validarUsuario(usuarioId): debe ejecutarse primero para confirmar que el usuario existe y está activo antes de consultar pedidos o facturar.
+  2. calcularFactura(pedidos, promo): necesita tanto los pedidos del usuario como la promoción ya resueltos.
+  3. enviarConfirmacion(usuario, factura): requiere el total final ya calculado y los datos del usuario.
+- Paralelo:
+  - obtenerPedidos(usuario.id) y consultarPromociones() se ejecutan juntos con Promise.all una vez validado el usuario, porque ambos dependen del usuario validado pero no dependen entre sí.
+
+  
