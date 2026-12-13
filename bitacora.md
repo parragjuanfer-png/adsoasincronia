@@ -59,3 +59,8 @@ ejecutarEnOrden();
 # Pregunta 3: Agrega a los datos una tabla cargos (id, nombre del cargo, idempleado) y una función obtenerCargo. Modifica las tres versiones para mostrar: "El empleado Miguel, Instructor, gana 1000 dólares". ¿En cuál de las tres fue más fácil?
 Fue más fácil en async/await (versión 3), porque puedes guardar cada resultado en una variable local (empleado, cargo, salario) dentro del mismo bloque try/catch sin anidar funciones ni depender de variables externas como en las promesas.
 
+## Nivel 1: Callbacks
+
+# Pregunta (Ejercicio 3): Cuenta cuántos niveles de anidamiento y cuántos if (err) tiene tu solución.
+- Niveles de anidamiento: 3 callbacks anidados (descargarArchivo -> procesarArchivo -> enviarCorreo).
+- Cantidad de if (err): 3 bloques if (err), uno en cada nivel del callback.
