@@ -64,3 +64,11 @@ Fue más fácil en async/await (versión 3), porque puedes guardar cada resultad
 # Pregunta (Ejercicio 3): Cuenta cuántos niveles de anidamiento y cuántos if (err) tiene tu solución.
 - Niveles de anidamiento: 3 callbacks anidados (descargarArchivo -> procesarArchivo -> enviarCorreo).
 - Cantidad de if (err): 3 bloques if (err), uno en cada nivel del callback.
+
+## Nivel 2: Promesas
+
+# Pregunta (Ejercicio 4): ¿Cuántos .catch() necesitas para manejar errores de cualquiera de los pasos encadenados?
+Solo un .catch() al final de la cadena. Cualquier reject() o excepción lanzada en verificarStock, calcularTotal o en un .then() anterior salta directamente a ese único .catch().
+
+# Pregunta (Ejercicio 5): ¿Qué pasa con Promise.all si falla la consulta de una sola ciudad?
+Promise.all es "todo o nada": si una sola promesa se rechaza, toda la promesa de Promise.all se rechaza de inmediato y entra al .catch() con el error de esa ciudad, descartando los resultados de las demás.
